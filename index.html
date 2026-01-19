@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+
+class AboutPage extends StatelessWidget {
+  const AboutPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("About Us"),
+        elevation: 3,
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+
+            const Text(
+              "We create innovative Android applications, developer tools, "
+              "and APIs that solve real problems.",
+              style: TextStyle(fontSize: 16),
+            ),
+
+            const SizedBox(height: 30),
+
+            const Text(
+              "Featured Projects",
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 15),
+
+            Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: const [
+                ProjectCard(
+                  title: "📱 Android Apps",
+                  description: "Compilers, AI tools, editors, utilities.",
+                ),
+                ProjectCard(
+                  title: "🛠 Developer Tools",
+                  description: "Formatters, converters, generators.",
+                ),
+                ProjectCard(
+                  title: "⚡ RapidAPI Services",
+                  description: "Production-ready APIs.",
+                ),
+                ProjectCard(
+                  title: "📚 Coding Tutorials",
+                  description: "Programming & framework tutorials.",
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ProjectCard extends StatelessWidget {
+  final String title;
+  final String description;
+
+  const ProjectCard({
+    super.key,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 170,
+      child: Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Text(description,
+                  style: const TextStyle(color: Colors.black54)),
+              const SizedBox(height: 8),
+              TextButton(onPressed: () {}, child: const Text("Explore →"))
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
